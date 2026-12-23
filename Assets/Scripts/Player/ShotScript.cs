@@ -1,34 +1,47 @@
 using UnityEngine;
 
+public enum DirectionType
+{
+    Left,
+    Right
+}
+
+public enum ColorType
+{
+    red,
+    blue,
+}
+
 public class ShotScript : MonoBehaviour
 {
+    public DirectionType direction;
+    public ColorType color;
+
     public float speed = 8f;
 
-    private BulletType bulletType;
-
-    public Vector2 targetPosition;
+    public Transform targetPosition;
 
     private Rigidbody2D rb;
-    private Vector2 direction;
+    private Vector2 directionVector;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        bulletType = GetComponent<BulletType>();
-
-        if (bulletType == null)
-        {
-            Debug.LogError(
-                gameObject.name +
-                " に BulletType が付いていません"
-            );
-        }
     }
 
     public void Initialize()
     {
-        direction =
-            (targetPosition - (Vector2)transform.position).normalized;
+        if (targetPosition == null)
+        {
+            return;
+        }
+            
+        directionVector =
+            (targetPosition.position 
+            - transform.position
+            ).normalized;
+
+        rb.linearVelocity = directionVector * speed;
 
         Debug.Log(direction);
     }
@@ -37,7 +50,7 @@ public class ShotScript : MonoBehaviour
     {
         if (rb == null) return;
 
-        rb.linearVelocity = direction * speed;
+        rb.linearVelocity = directionVector * speed;
     }
 
     void OnTriggerEnter2D(Collider2D other)

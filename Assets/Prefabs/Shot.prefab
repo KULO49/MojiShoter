@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 2077141054559617680}
   - component: {fileID: -2815467147252635017}
   - component: {fileID: -8823285221384533713}
-  - component: {fileID: -4283331940423114851}
   m_Layer: 9
   m_Name: Shot
   m_TagString: Shot
@@ -170,20 +169,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69582819f1f07bd4eb9a76854d32de42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 30
-  bulletType: {fileID: 0}
-  targetPosition: {x: 0, y: 0}
---- !u!114 &-4283331940423114851
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 548754974743965510}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 138b2385ebb1c7b48b674aca9453be16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BulletType
   direction: 0
   color: 0
+  speed: 100
+  targetPosition: {fileID: 0}

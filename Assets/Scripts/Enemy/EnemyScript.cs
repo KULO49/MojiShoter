@@ -22,6 +22,7 @@ public class EnemyScript : MonoBehaviour
 
     private TimeScript timeScript;
     private Rigidbody2D rb;
+    [SerializeField] private BoxCollider2D boxCollider;
 
     void Awake()
     {
@@ -36,6 +37,8 @@ public class EnemyScript : MonoBehaviour
         {
             textMesh.text = character;
         }
+
+        UpdateColliderSize();
     }
 
     void FixedUpdate()
@@ -55,6 +58,21 @@ public class EnemyScript : MonoBehaviour
         rb.linearVelocity = dir * speed;
     }
 
+    void UpdateColliderSize()
+    {
+        if (textMesh == null || boxCollider == null)
+            return;
+
+        textMesh.ForceMeshUpdate();
+
+        Vector2 size = textMesh.textBounds.size;
+
+        boxCollider.size = size;
+
+        boxCollider.offset =
+            textMesh.textBounds.center;
+    }
+
     public void SetCharacter(string value)
     {
         character = value;
@@ -63,6 +81,8 @@ public class EnemyScript : MonoBehaviour
         {
             textMesh.text = value;
         }
+
+        UpdateColliderSize();
     }
 
     public bool IsAttackable()

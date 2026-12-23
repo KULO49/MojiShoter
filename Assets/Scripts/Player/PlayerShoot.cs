@@ -11,7 +11,7 @@ public class PlayerShoot : MonoBehaviour
         DirectionType direction,
         ColorType color,
         float speedMultiplier,
-        Vector2 targetPos)
+        Transform targetPos)
     {
         //--------------------------------
         // 発射位置
@@ -33,17 +33,15 @@ public class PlayerShoot : MonoBehaviour
         //--------------------------------
         // BulletType取得
         //--------------------------------
-        BulletType bulletType =
-            bullet.GetComponent<BulletType>();
+        ShotScript shot =
+            bullet.GetComponent<ShotScript>();
 
-        bulletType.direction = direction;
-        bulletType.color = color;
+        shot.direction = direction;
+        shot.color = color;
 
         //--------------------------------
         // ShotScript
         //--------------------------------
-        ShotScript shot =
-            bullet.GetComponent<ShotScript>();
 
         float baseSpeed = shot.speed;
         shot.speed = baseSpeed * speedMultiplier;

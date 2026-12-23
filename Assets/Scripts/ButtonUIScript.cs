@@ -28,10 +28,12 @@ public class BUttonUIScript : MonoBehaviour
     private void OnRetryClicked()
     {
         SceneManager.LoadScene("StageScene");
+        ScoreTextManager.score = 0;
     }
 
     private void OnExitClicked()
     {
         SceneManager.LoadScene("TitleScene");
+        ScoreTextManager.score = 0;
     }
 }

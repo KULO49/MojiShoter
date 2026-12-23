@@ -3,7 +3,7 @@ using UnityEngine;
 public class CheckLineScript : MonoBehaviour
 {
     public EnemyScript currentEnemy;
-    public Vector2 enterPosition; 
+    public Transform enterPosition; 
     public DirectionType weakDirection;
     public ColorType weakColor;
 
@@ -15,7 +15,7 @@ public class CheckLineScript : MonoBehaviour
             currentEnemy = enemy;
 
             // ★入った瞬間の位置を記録
-            enterPosition = enemy.transform.position;
+            enterPosition = enemy.transform;
         }
     }
 

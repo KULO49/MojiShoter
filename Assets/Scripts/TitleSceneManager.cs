@@ -49,6 +49,11 @@ public class TitleSceneManager : MonoBehaviour
             isClicked = true;
             StartCoroutine(ClickEffectAndLoad());
         }
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            QuitGame();
+        }
     }
 
     IEnumerator ClickEffectAndLoad()
@@ -152,4 +157,13 @@ public class TitleSceneManager : MonoBehaviour
             yield return null;
         }
     }
+
+    public void QuitGame()
+    {
+        #if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false; // エディター停止
+        #else
+                Application.Quit(); // ビルド後のゲーム終了
+        #endif
+            }
 }
